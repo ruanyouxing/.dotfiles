@@ -51,9 +51,6 @@ in {
   };
   xdg.portal = {
     enable = true;
-    extraPortals = [
-      # inputs.hyprland.packages.${system}.xdg-desktop-portal-hyprland
-    ];
     config = {
       common = {
         default = [
