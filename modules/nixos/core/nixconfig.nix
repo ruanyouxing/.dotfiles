@@ -27,6 +27,6 @@
   };
   system = {
     autoUpgrade.channel = "https://nixos.org/channels/nixos-unstable";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 }

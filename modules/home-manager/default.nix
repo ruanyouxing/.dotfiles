@@ -24,7 +24,7 @@
   home = {
     inherit username;
     homeDirectory = homeDir;
-    stateVersion = "26.05";
+    stateVersion = "26.11";
     packages = extraPkgs.scripts;
   };
   dconf.settings = {
