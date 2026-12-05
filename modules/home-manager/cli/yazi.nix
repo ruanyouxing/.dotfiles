@@ -1,43 +1,74 @@
-{
+{pkgs, ...}: {
   programs.yazi = {
     enable = true;
     enableNushellIntegration = true;
+    plugins = {
+      inherit (pkgs.yaziPlugins) smart-enter ouch;
+    };
+    keymap = {
+      mgr = {
+        prepend_keymap = [
+          {
+            on = "<Enter>";
+            run = "plugin smart-enter";
+            desc = "Smart enter";
+          }
+          {
+              on = ["t" "t"];
+              plugin = "plugin smart-tab";
+              desc = "Smart-tab";
+            }
+        ];
+      };
+    };
     settings = {
       opener = {
         edit = [
           {
             run = "nvim %s";
             block = true;
+            for = "unix";
+            desc = "Edit";
           }
         ];
         view-image = [
           {
-            run = "ristretto \"$@\"";
+            run = "ristretto %s";
             desc = "View image";
+            orphan = true;
+            for = "unix";
           }
         ];
         view-video = [
           {
-            run = "mpv \"$@\"";
+            run = ''mpv %s'';
             desc = "Play video";
+            orphan = true;
+            fox = "unix";
           }
         ];
         play-audio = [
           {
-            run = "mpv \"$@\"";
+            run = "mpv %s";
             desc = "Play audio";
+            orphan = true;
+            for = "unix";
           }
         ];
         view-pdf = [
           {
-            run = "zathura \"$@\"";
+            run = "zathura %s";
             desc = "View PDF";
+            orphan = true;
+            for = "unix";
           }
         ];
         browse = [
           {
-            run = "brave \"$@\"";
+            run = "brave %s";
             desc = "Open in Brave";
+            orphan = true;
+            for = "unix";
           }
         ];
       };
@@ -70,6 +101,10 @@
           {
             mime = "application/epub+zip";
             use = "view-pdf";
+          }
+          {
+            mime = "*";
+            use = "edit";
           }
         ];
       };

@@ -1,8 +1,6 @@
 {
   pkgs,
   # inputs,
-  catppuccinFlavor,
-  catppuccinAccent,
   lib,
   ...
 }: let
@@ -64,9 +62,4 @@ in {
   };
   # systemd.services.plymouth-quit.serviceConfig.ExecStartPre = "${pkgs.busybox}/bin/sleep 4";
   # catppuccin.plymouth.enable = false;
-  catppuccin.limine = {
-    enable = true;
-    accent = catppuccinAccent;
-    flavor = catppuccinFlavor;
-  };
 }

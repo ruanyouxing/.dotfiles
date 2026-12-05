@@ -12,5 +12,7 @@
     ttyper
     unzip
     p7zip-rar
+    file
+    ouch
   ];
 }
