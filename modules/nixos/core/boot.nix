@@ -1,5 +1,9 @@
 {pkgs, ...}: {
   boot = {
+    extraModulePackages = [pkgs.linuxPackages.v4l2loopback];
+    extraModprobeConfig = ''
+      options v4l2loopback devices=1 video_nr=10 card_label="OBS Virtual Cam" exclusive_caps=1
+    '';
     supportedFilesystems = [
       "ntfs"
       "exfat"
@@ -8,6 +12,7 @@
       "ntfs3"
     ];
     kernelModules = [
+      "v4l2loopback"
       "ntfs3"
     ];
     loader = {

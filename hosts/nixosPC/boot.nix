@@ -52,7 +52,6 @@ in {
       "ntfs3"
       "v4l2loopback"
     ];
-    extraModulePackages = [pkgs.linuxPackages.v4l2loopback];
     # lanzaboote = {
     #   enable = true;
     #   pkiBundle = "/var/lib/sbctl/";
