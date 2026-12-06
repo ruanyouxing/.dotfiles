@@ -35,10 +35,11 @@ hl.window_rule {
     class = '^(com.saivert.pwvucontrol)$',
     title = '^(Pipewire Volume Control)$',
   },
-  center = true,
   float = true,
-  size = { 1000, 500 },
-  move = { 895, 100 }
+  size = { 1000, 420 },
+  move = { 900, 60 },
+  no_blur = true,
+  opaque = true,
 }
 hl.window_rule {
   match = {
