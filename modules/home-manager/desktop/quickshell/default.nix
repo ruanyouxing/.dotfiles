@@ -1,24 +1,20 @@
-{
-  inputs,
-  pkgs,
-  ...
-}:
-let
-  # quickshell = inputs.quickshell.packages.x86_64-linux.default;
-  qtDeps = with pkgs.kdePackages; [
-    qtdeclarative
+{pkgs, ...}: let
+  barConfig = pkgs.runCommand "quickshell-bar-config" {} ''
+    cp -r ${./.} $out
+    chmod -R u+w $out
+    cp ${./Theme.qml} $out/Theme.qml
+  '';
+in {
+  home.packages = with pkgs; [
+    spotifyd
+    playerctl
+    nerd-fonts.jetbrains-mono
   ];
-in
-{
-  home.packages = [
-    pkgs.quickshell
-  ] ++ qtDeps;
-  home.sessionVariables = {
-    QMLLS_BUILD_DIRS = "${pkgs.kdePackages.qtdeclarative}/lib/qt-6/qml/:${pkgs.quickshell}/lib/qt-6/qml/";
-    QML_IMPORT_PATH = "$PWD/src";
-  };
-  home.file.".config/quickshell" = {
-    source = ./.;
-    recursive = true;
+
+  programs.quickshell = {
+    enable = true;
+    configs.bar = barConfig;
+    activeConfig = "bar";
+    systemd.enable = true;
   };
 }
