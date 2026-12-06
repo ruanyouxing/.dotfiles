@@ -1,14 +1,21 @@
 hl.layer_rule {
   match = {
-    namespace = '^(waybar|rofi|kitty)$',
-    class = '^(rofi|kitty|kitty-float)$',
+    namespace = '^(waybar|rofi|kitty|quickshell-bar)$',
   },
   blur = true,
 }
 
 hl.window_rule {
   match = {
-    title = '^(Picture-in-Picture)$',
+    class = '^(brave-browser|com.moonlight_stream.Moonlight|zathura)$',
+  },
+  no_blur = true,
+  opaque = true,
+}
+hl.window_rule {
+  match = {
+    class = '^(brave-browser)$',
+    title = '^(Picture in picture)$',
   },
   float = true,
   size = { 640, 360 },
@@ -20,7 +27,24 @@ hl.window_rule {
     class = '^(mpv)$',
   },
   center = true,
+  float = true,
   size = { 960, 540 },
+}
+hl.window_rule {
+  match = {
+    class = '^(com.saivert.pwvucontrol)$',
+    title = '^(Pipewire Volume Control)$',
+  },
+  center = true,
+  float = true,
+  size = { 1000, 500 },
+  move = { 895, 100 }
+}
+hl.window_rule {
+  match = {
+    class = '^(kitty)$',
+  },
+  fullscreen_state = 0,
 }
 hl.window_rule {
   match = {
