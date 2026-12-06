@@ -34,7 +34,8 @@
         nixupdate = "nix flake update";
         #   # record = "${pkgs.ffmpeg_6}/bin/ffmpeg -video_size 1920x1080 -framerate 60 -f x11grab -i :0.0 output.mkv";
         #   startx = "startx ~/.xinitrc > /dev/null out+err>";
-        #   v = "${pkgs.fd}/bin/fd -H | ${pkgs.fzf}/bin/fzf | ${pkgs.findutils}/bin/xargs nvim";
+        j = "cd (fd --type d | fzf)";
+        v = "nvim (fd --tpye f | fzf)";
         nixos-cleanall = "nh clean all --ask";
         nixos-search = "nh search";
         nix-shell = "nix-shell --command nu";
