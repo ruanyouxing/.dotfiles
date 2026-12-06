@@ -27,5 +27,6 @@
     # xournalpp
     ffmpeg
     moonlight
+    pwvucontrol
   ];
 }
