@@ -36,6 +36,7 @@
         #   startx = "startx ~/.xinitrc > /dev/null out+err>";
         j = "cd (fd --type d | fzf)";
         v = "nvim (fd --tpye f | fzf)";
+        _nv = "nix run ($env.HOME)/.dotfiles/nvim#devMode";
         nixos-cleanall = "nh clean all --ask";
         nixos-search = "nh search";
         nix-shell = "nix-shell --command nu";

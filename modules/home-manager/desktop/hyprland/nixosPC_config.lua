@@ -6,12 +6,10 @@ hl.on('hyprland.start', function()
   hl.exec_cmd('awww img ' .. homeDir .. '/.dotfiles/assets/backgrounds/wallpaper.jpg')
   -- hl.exec_cmd('mpvpaper -o "no-audio loop" HDMI-A-1 ~/.dotfiles/backgrounds/chihiro.mp4')
   hl.exec_cmd 'dbus-update-activation-environment --systemd --all '
-  -- hl.exec_cmd 'waybar'
   hl.exec_cmd 'fcitx5'
   hl.exec_cmd 'snappy-switcher --daemon'
   hl.exec_cmd 'flameshot'
   hl.exec_cmd 'gammastep-indicator'
-  -- hl.exec_cmd("qs - p ${volume-path}")
 end)
 hl.monitor {
   output = 'HDMI-A-1',
