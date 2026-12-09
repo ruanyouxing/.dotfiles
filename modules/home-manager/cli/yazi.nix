@@ -4,6 +4,15 @@
     enableNushellIntegration = true;
     plugins = {
       inherit (pkgs.yaziPlugins) smart-enter ouch;
+      smart-tab = pkgs.writeTextDir "main.lua" ''
+        --- @sync entry
+        return {
+          entry = function()
+            local h = cx.active.current.hovered
+            ya.emit("tab_create", h and h.cha.is_dir and { h.url } or { current = true })
+          end,
+        }
+      '';
     };
     keymap = {
       mgr = {
@@ -14,10 +23,10 @@
             desc = "Smart enter";
           }
           {
-              on = ["t" "t"];
-              plugin = "plugin smart-tab";
-              desc = "Smart-tab";
-            }
+            on = ["t" "t"];
+            run = "plugin smart-tab";
+            desc = "Smart-tab";
+          }
         ];
       };
     };
@@ -44,7 +53,7 @@
             run = ''mpv %s'';
             desc = "Play video";
             orphan = true;
-            fox = "unix";
+            for = "unix";
           }
         ];
         play-audio = [

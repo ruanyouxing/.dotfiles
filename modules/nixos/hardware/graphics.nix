@@ -22,23 +22,12 @@ in {
     keyMap = "us";
   };
   services = {
-    greetd = {
-      enable = true;
-      # vt = 3;
-      settings = {
-        initial_session = {
-          user = username;
-          command = "start-hyprland";
-        };
-        default_session = {
-          user = username;
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --time-format '%I:%M %p | %a * %h | %F' --cmd 'uwsm start hyprland-uwsm.desktop'";
-        };
-      };
-    };
     displayManager = {
-      # autoLogin.enable = true;
-      # autoLogin.user = username;
+      sddm.enable = true;
+      # autoLogin = {
+      #   enable = true;
+      #   user = username;
+      # };
     };
     xserver = {
       enable = true;

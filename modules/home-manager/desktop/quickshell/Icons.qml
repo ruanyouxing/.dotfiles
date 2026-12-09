@@ -13,7 +13,7 @@ Singleton {
 
     // lowest -> highest charge
     readonly property var battery: [cp(0xF12A1), cp(0xF007B), cp(0xF007D), cp(0xF0080), cp(0xF0079)]
-
+    readonly property var batteryCharging: cp(0xF0084)
     readonly property string urgent: cp(0xF06A)
 
     readonly property string wifi: cp(0xF05A9)

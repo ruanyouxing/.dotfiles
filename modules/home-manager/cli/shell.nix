@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   programs = {
     starship = {
       enable = true;
@@ -25,8 +22,8 @@
     nushell = {
       enable = true;
       settings = {
-          edit_mode = "vi";
-        };
+        edit_mode = "vi";
+      };
       shellAliases = {
         lg = "${pkgs.lazygit}/bin/lazygit";
         g = "git";
@@ -45,6 +42,11 @@
       settings = {
         show_banner = false;
       };
+      extraConfig = ''
+        if ( (uwsm check may-start) ) {
+            uwsm start hyprland.desktop
+          }
+      '';
     };
   };
 }

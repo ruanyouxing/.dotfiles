@@ -1,12 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}:
-let
-  system = pkgs.stdenv.hostPlatform.system;
-in
-{
+{pkgs, ...}: {
   hardware = {
     graphics = {
       extraPackages = with pkgs; [
@@ -16,5 +8,4 @@ in
     };
   };
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
-  programs.hyprland.package = inputs.hyprland.packages.${system}.hyprland;
 }

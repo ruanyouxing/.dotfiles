@@ -1,13 +1,9 @@
 import QtQuick
 import Quickshell.Services.UPower
 
-// battery  (format = " {capacity}% {icon} ", states warning 30 / critical 15)
 Pill {
     id: root
 
-    // UPower.displayDevice is a virtual aggregate device: it is not flagged as
-    // a power-supply battery, so `isLaptopBattery` is false for it. Pick the
-    // real battery from the device list instead.
     readonly property var dev: {
         const list = UPower.devices.values;
         for (let i = 0; i < list.length; i++) {
@@ -19,7 +15,6 @@ Pill {
 
     visible: dev !== null
 
-    // energy / energyCapacity is unambiguous; `percentage` may be 0..1 or 0..100.
     readonly property int capacity: {
         if (!dev) return 0;
         if (dev.energyCapacity > 0) return Math.round(dev.energy / dev.energyCapacity * 100);
@@ -33,14 +28,15 @@ Pill {
         return "";
     }
 
-    readonly property int iconIndex: Math.max(0, Math.min(Math.floor(capacity / (100 / Icons.battery.length)),
-                                                          Icons.battery.length - 1))
+    readonly property int iconIndex: Math.max(0, Math.min(Math.floor(capacity / (100 / Icons.battery.length)), Icons.battery.length - 1))
+    readonly property bool charging: dev !== null
+&& (dev.state === UPowerDeviceState.Charging || dev.state === UPowerDeviceState.FullyCharged)
 
-    // #battery.warning { background: @peach }  .critical { background: @red }
+
     bg: level === "critical" ? Theme.red : level === "warning" ? Theme.peach : Theme.surface0
 
     Txt {
-        text: " " + root.capacity + "% " + Icons.battery[root.iconIndex] + " "
+        text: " " + root.capacity + "% " + (root.charging ? Icons.batteryCharging : Icons.battery[root.iconIndex]) + " "
         color: Theme.subtext0
     }
 }
