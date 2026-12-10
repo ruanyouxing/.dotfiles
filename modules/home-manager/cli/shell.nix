@@ -21,9 +21,6 @@
     };
     nushell = {
       enable = true;
-      settings = {
-        edit_mode = "vi";
-      };
       shellAliases = {
         lg = "${pkgs.lazygit}/bin/lazygit";
         g = "git";
@@ -32,20 +29,21 @@
         #   # record = "${pkgs.ffmpeg_6}/bin/ffmpeg -video_size 1920x1080 -framerate 60 -f x11grab -i :0.0 output.mkv";
         #   startx = "startx ~/.xinitrc > /dev/null out+err>";
         j = "cd (fd --type d | fzf)";
-        v = "nvim (fd --tpye f | fzf)";
-        _nv = "nix run ($env.HOME)/.dotfiles/nvim#devMode";
+        v = "nvim (fd --type f | fzf)";
+        _nv = "nix run $'($env.HOME)/.dotfiles/nvim#devMode'";
         nixos-cleanall = "nh clean all --ask";
         nixos-search = "nh search";
         nix-shell = "nix-shell --command nu";
         cp = "xcp";
       };
       settings = {
+        edit_mode = "vi";
         show_banner = false;
       };
-      extraConfig = ''
-        if ( (uwsm check may-start) ) {
-            uwsm start hyprland.desktop
-          }
+      extraLogin = ''
+        if (^uwsm check may-start | complete | get exit_code) == 0 {
+          exec uwsm start hyprland-uwsm.desktop
+        }
       '';
     };
   };

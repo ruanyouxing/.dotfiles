@@ -28,6 +28,7 @@ in {
       #   enable = true;
       #   user = username;
       # };
+      defaultSession = "hyprland-uwsm";
     };
     xserver = {
       enable = true;

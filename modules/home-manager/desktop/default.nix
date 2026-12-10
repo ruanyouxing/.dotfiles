@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}: let
+{pkgs, ...}: let
 in {
   home.packages = with pkgs; [
     slurp
@@ -11,27 +8,13 @@ in {
     wtype
     wl-clipboard
     cliphist
-    dunst
   ];
+  services.dunst.enable = true;
   services.gammastep = {
     enable = true;
     provider = "manual";
     latitude = 12.0;
     longitude = 107.0;
-  };
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
-    ];
-    config = {
-      common = {
-        default = [
-          "hyprland"
-          "gtk"
-        ];
-      };
-    };
   };
   xdg.configFile."hypr" = {
     source = ./hyprland;
@@ -39,6 +22,8 @@ in {
   };
   wayland.windowManager.hyprland = {
     enable = true;
+    package = null;
+    portalPackage = null;
     configType = "lua";
     systemd.enable = false;
     # plugins = [];
