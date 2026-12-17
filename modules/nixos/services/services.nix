@@ -14,6 +14,8 @@
     ntp.enable = true;
     openssh.enable = true;
     bootvine.enable = true;
+    gvfs.enable = true;
+    tumbler.enable = true;
   };
   hardware.opentabletdriver = {
     enable = true;
@@ -26,6 +28,7 @@
     python311Packages.dbus-python
     v4l-utils
     android-tools
+    go-mtpfs
   ];
   networking.networkmanager.insertNameservers = ["1.1.1.1" "8.8.8.8"];
   networking.timeServers = options.networking.timeServers.default ++ ["0.asia.pool.ntp.org"];

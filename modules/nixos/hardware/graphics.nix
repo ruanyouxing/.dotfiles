@@ -24,10 +24,10 @@ in {
   services = {
     displayManager = {
       sddm.enable = true;
-      # autoLogin = {
-      #   enable = true;
-      #   user = username;
-      # };
+      autoLogin = {
+        enable = true;
+        user = username;
+      };
       defaultSession = "hyprland-uwsm";
     };
     xserver = {
@@ -52,10 +52,6 @@ in {
         ];
       };
     };
-  };
-  services = {
-    gvfs.enable = true;
-    tumbler.enable = true;
   };
   programs.obs-studio = {
     enable = true;
